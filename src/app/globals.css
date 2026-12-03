@@ -1,26 +1,364 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ───────────────────────── FABRO design tokens ─────────────────────────
+   Ivory paper, ink, one controlled lavender. Everything else is neutral. */
+@theme {
+  --color-ivory: #f3f0e9;
+  --color-paper: #faf8f4;
+  --color-stone: #e7e2d7;
+  --color-stone-deep: #cfc8ba;
+  --color-line: #dbd5c9;
+  --color-line-soft: #e7e2d8;
+  --color-ink: #161514;
+  --color-ink-2: #2a2825;
+  --color-ink-3: #3a3733;
+  --color-mute: #69645c;
+  --color-faint: #9a948a;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-lav: #6a54d6;
+  --color-lav-deep: #4a37ad;
+  --color-lav-soft: #e8e3f8;
+  --color-lav-mist: #f3f0fb;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-ok: #3a7650;
+  --color-ok-soft: #e2eee5;
+  --color-warn: #a35e28;
+  --color-warn-soft: #f4e8da;
+  --color-err: #b13a31;
+  --color-err-soft: #f6e2df;
+
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  --font-hand: var(--font-caveat), cursive;
+
+  --ease-soft: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --ease-snap: cubic-bezier(0.3, 0, 0, 1);
+
+  --animate-rise: rise 0.9s var(--ease-soft) both;
+  --animate-fade: fade 0.6s var(--ease-soft) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-lav-soft);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lav);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* Paper grain — one fixed layer for the whole page, never intercepts input. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    line-height: 0.98;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+  .hairline {
+    border-color: var(--color-line);
+  }
+
+  /* Buttons: pill, ink-first. The arrow slides, nothing glows. */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    height: 2.875rem;
+    padding: 0 1.35rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    transition: background-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft),
+      border-color 0.25s var(--ease-soft), transform 0.2s var(--ease-soft);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn[disabled],
+  .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .btn-sm {
+    height: 2.375rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-ink:hover {
+    background: var(--color-ink-3);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+  }
+  .btn-paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .btn-paper:hover {
+    background: #fff;
+  }
+  .btn-lav {
+    background: var(--color-lav);
+    color: #fff;
+  }
+  .btn-lav:hover {
+    background: var(--color-lav-deep);
+  }
+  .btn .arrow {
+    transition: transform 0.35s var(--ease-soft);
+  }
+  .btn:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  /* Underline link that draws from the left. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-soft);
+  }
+  .link-draw:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Form fields */
+  .field {
+    width: 100%;
+    height: 3rem;
+    padding: 0 0.95rem;
+    border-radius: 10px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  textarea.field {
+    height: auto;
+    padding: 0.8rem 0.95rem;
+    line-height: 1.55;
+    resize: vertical;
+  }
+  .field::placeholder {
+    color: var(--color-faint);
+  }
+  .field:hover {
+    border-color: var(--color-stone-deep);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgb(106 84 214 / 0.12);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-err);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    font-size: 0.875rem;
+    color: var(--color-ink-2);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s var(--ease-soft);
+  }
+  .chip:hover {
+    border-color: var(--color-ink);
+  }
+  .chip[aria-pressed="true"],
+  .chip:has(input:checked) {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Basis tag: the honesty marker used everywhere AI output carries a number. */
+  .basis {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .basis-dogrulanmis {
+    background: var(--color-ok-soft);
+    color: var(--color-ok);
+  }
+  .basis-tahmin {
+    background: var(--color-lav-mist);
+    color: var(--color-lav-deep);
+  }
+  .basis-varsayim {
+    background: var(--color-warn-soft);
+    color: var(--color-warn);
+  }
+
+  .surface {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line-soft);
+    border-radius: 12px;
+  }
+}
+
+/* Scroll reveal — only hides content once JS has confirmed it can reveal it. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.9s var(--ease-soft), transform 0.9s var(--ease-soft);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Accordion height animation without measuring in JS. */
+.acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-soft);
+}
+.acc-body > div {
+  overflow: hidden;
+}
+[data-open="true"] > .acc-body {
+  grid-template-rows: 1fr;
+}
+
+/* Thin scrollbars inside the app shell */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-stone-deep) transparent;
+}
+
+/* Streaming caret for the AI partner */
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.5ch;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--color-lav);
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-line-soft) 25%, var(--color-paper) 50%, var(--color-line-soft) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .grain::after { display: none; }
+  body { background: #fff; }
 }
