@@ -31,63 +31,45 @@ export const plans: Record<PlanId, Plan> = {
   },
   kesif: {
     id: "kesif",
-    name: "Keşif",
-    tagline: "Doğru fikri bul, planını yaz.",
-    monthlyPrice: 499,
+    name: "Starter",
+    tagline: "Başlangıç için ideal",
+    monthlyPrice: 749,
     credits: 150,
     businesses: 1,
-    modules: ["kesif", "pazar", "plan", "yonetim"],
-    highlights: [
-      "Kişisel iş fikri keşfi",
-      "Pazar araştırması ve rakip analizi",
-      "Düzenlenebilir iş planı",
-      "AI iş ortağı",
-      "Aylık 150 AI kredisi",
-    ],
+    modules: ["kesif", "plan", "marka"],
+    highlights: ["İş Fikri Keşfi", "Temel İş Planı", "Marka Önerileri"],
     purchasable: true,
   },
   kurucu: {
     id: "kurucu",
-    name: "Kurucu",
-    tagline: "İşini kur, markanı oluştur, satmaya başla.",
+    name: "Launch",
+    tagline: "Daha fazlasını yapmak için",
     monthlyPrice: 1499,
     credits: 600,
     businesses: 1,
-    modules: ALL,
-    highlights: [
-      "Keşif'teki her şey",
-      "Marka stüdyosu ve marka rehberi",
-      "Web sitesi ve SEO metinleri",
-      "Pazarlama ve satış stüdyoları",
-      "Güncel web araştırmalı pazar raporu",
-      "Aylık 600 AI kredisi",
-    ],
+    modules: ["kesif", "pazar", "plan", "marka", "web", "pazarlama", "satis"],
+    highlights: ["Tüm Starter Özellikleri", "Detaylı Pazar Araştırması", "Marka & Web Studio"],
     featured: true,
     purchasable: true,
   },
   buyume: {
     id: "buyume",
-    name: "Büyüme",
-    tagline: "Birden fazla iş, daha derin analiz.",
+    name: "Pro",
+    tagline: "Sınırlarını zorla",
     monthlyPrice: 2999,
     credits: 2000,
     businesses: 3,
     modules: ALL,
-    highlights: [
-      "Kurucu'daki her şey",
-      "3 ayrı işletme alanı",
-      "Aylık 2.000 AI kredisi",
-      "Öncelikli destek",
-      "Ekip üyesi daveti (yakında)",
-    ],
+    highlights: ["Tüm Launch Özellikleri", "İş Yönetimi", "Gelişmiş Analitik"],
     purchasable: true,
   },
 };
 
 export const purchasablePlans = Object.values(plans).filter((p) => p.purchasable);
 
-/** Two months free on annual billing. */
-export const annualMonthly = (p: Plan) => Math.round((p.monthlyPrice * 10) / 12);
+/** Annual billing: 20% off. */
+export const ANNUAL_DISCOUNT = 0.2;
+export const annualMonthly = (p: Plan) => Math.round(p.monthlyPrice * (1 - ANNUAL_DISCOUNT));
 
 export function planAllows(planId: PlanId, module: ModuleId): boolean {
   const plan = plans[planId];

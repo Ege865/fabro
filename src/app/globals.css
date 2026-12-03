@@ -3,22 +3,22 @@
 /* ───────────────────────── FABRO design tokens ─────────────────────────
    Ivory paper, ink, one controlled lavender. Everything else is neutral. */
 @theme {
-  --color-ivory: #f3f0e9;
-  --color-paper: #faf8f4;
-  --color-stone: #e7e2d7;
-  --color-stone-deep: #cfc8ba;
-  --color-line: #dbd5c9;
-  --color-line-soft: #e7e2d8;
-  --color-ink: #161514;
-  --color-ink-2: #2a2825;
-  --color-ink-3: #3a3733;
-  --color-mute: #69645c;
-  --color-faint: #9a948a;
+  --color-ivory: #f3eae5;
+  --color-paper: #fbf7f4;
+  --color-stone: #eaded7;
+  --color-stone-deep: #cdbfb6;
+  --color-line: #e0d3cb;
+  --color-line-soft: #ebe0d9;
+  --color-ink: #141213;
+  --color-ink-2: #2b2729;
+  --color-ink-3: #3b3638;
+  --color-mute: #6b6165;
+  --color-faint: #9e9397;
 
-  --color-lav: #6a54d6;
-  --color-lav-deep: #4a37ad;
-  --color-lav-soft: #e8e3f8;
-  --color-lav-mist: #f3f0fb;
+  --color-lav: #6c4fa0;
+  --color-lav-deep: #4a2c72;
+  --color-lav-soft: #e5d9ec;
+  --color-lav-mist: #f3ecf3;
 
   --color-ok: #3a7650;
   --color-ok-soft: #e2eee5;
@@ -96,7 +96,7 @@
 @layer components {
   .display {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 420;
     letter-spacing: -0.022em;
     line-height: 0.98;
   }
@@ -164,6 +164,38 @@
   .btn-paper:hover {
     background: #fff;
   }
+  .btn-glass {
+    background: rgb(255 255 255 / 0.72);
+    border: 1px solid rgb(20 18 19 / 0.08);
+    color: var(--color-ink);
+    backdrop-filter: blur(8px);
+  }
+  .btn-glass:hover {
+    background: #fff;
+  }
+  .btn-plum {
+    background: var(--color-lav-deep);
+    color: #fff;
+  }
+  .btn-plum:hover {
+    background: #3a2160;
+  }
+  .card-soft {
+    background: rgb(255 255 255 / 0.55);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgb(60 30 40 / 0.04), 0 18px 40px -24px rgb(60 30 40 / 0.18);
+    backdrop-filter: blur(10px);
+  }
+  .icon-dot {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--color-lav-mist);
+    color: var(--color-lav);
+  }
   .btn-lav {
     background: var(--color-lav);
     color: #fff;
@@ -218,7 +250,7 @@
     outline: none;
     border-color: var(--color-ink);
     background: #fff;
-    box-shadow: 0 0 0 4px rgb(106 84 214 / 0.12);
+    box-shadow: 0 0 0 4px rgb(108 79 160 / 0.14);
   }
   .field[aria-invalid="true"] {
     border-color: var(--color-err);

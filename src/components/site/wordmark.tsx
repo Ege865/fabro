@@ -7,7 +7,7 @@ import Link from "next/link";
 export function Wordmark({ className = "", href = "/", tone = "ink" }: { className?: string; href?: string | null; tone?: "ink" | "paper" }) {
   const mark = (
     <span
-      className={`font-display font-semibold uppercase leading-none tracking-[0.14em] ${tone === "paper" ? "text-paper" : "text-ink"} ${className}`}
+      className={`font-display font-medium uppercase leading-none tracking-[0.06em] ${tone === "paper" ? "text-paper" : "text-ink"} ${className}`}
       style={{ fontVariationSettings: '"opsz" 36' }}
     >
       Fabro

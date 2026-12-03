@@ -77,7 +77,7 @@ export const faq = [
   },
   {
     q: "Ürettiği rakamlara güvenebilir miyim?",
-    a: "Her rakamın yanında dayanağı yazar: doğrulanmış, tahmin ya da varsayım. Kurucu ve Büyüme paketlerinde pazar araştırması güncel web kaynaklarıyla yapılır ve kaynaklar listelenir. Yine de önemli kararlardan önce varsayımları doğrulamanı öneririz — FABRO bunun için adımlar da verir.",
+    a: "Her rakamın yanında dayanağı yazar: doğrulanmış, tahmin ya da varsayım. Launch ve Pro paketlerinde pazar araştırması güncel web kaynaklarıyla yapılır ve kaynaklar listelenir. Yine de önemli kararlardan önce varsayımları doğrulamanı öneririz — FABRO bunun için adımlar da verir.",
   },
   {
     q: "Hangi iş modellerini destekliyor?",

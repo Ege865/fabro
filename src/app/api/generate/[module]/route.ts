@@ -6,7 +6,7 @@ import { buildContext } from "@/server/ai/context";
 import { corePrompt, generatorInstructions } from "@/server/ai/prompts";
 import { getGenerator } from "@/server/ai/generators";
 import { isGeneratorId, moduleById } from "@/config/modules";
-import { creditCost, planAllows, plans } from "@/config/plans";
+import { creditCost, planAllows, plans, purchasablePlans } from "@/config/plans";
 import {
   addMemory,
   getActiveBusiness,
@@ -30,7 +30,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/generate/[modul
   const business = getActiveBusiness(user);
   if (!business) return fail(409, "Önce bir iş fikri seçmelisin.", "no_business");
   if (!planAllows(user.plan, module))
-    return fail(403, `${moduleById[module].name}, ${plans[user.plan].name} paketinde yok. Kurucu paketiyle açılır.`, "plan");
+    return fail(403, `${moduleById[module].name}, ${plans[user.plan].name} paketinde yok. ${purchasablePlans.find((p) => planAllows(p.id, module))?.name ?? "Üst"} paketiyle açılır.`, "plan");
 
   const parsed = Body.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) return fail(400, "Not en fazla 2000 karakter olabilir.");

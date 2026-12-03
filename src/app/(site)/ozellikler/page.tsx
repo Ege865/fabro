@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const features: Record<ModuleId, string[]> = {
   kesif: ["Başlangıç bütçesi, ilgi alanları, yetenekler, deneyim", "Günlük zaman, hedef, risk tercihi, iş modeli tercihi", "Her fikir için gelir modeli, maliyet ve gider kalemleri", "Rekabet, zorluk ve risk seviyesi", "İlk yapılacaklar ve doğrulanacak varsayımlar"],
-  pazar: ["Pazar analizi ve trendler", "Doğrudan ve dolaylı rakipler", "Hedef kitle ve müşteri personaları", "SWOT ve konumlandırma", "Fiyatlandırma araştırması", "Kurucu ve Büyüme'de güncel web kaynaklarıyla"],
+  pazar: ["Pazar analizi ve trendler", "Doğrudan ve dolaylı rakipler", "Hedef kitle ve müşteri personaları", "SWOT ve konumlandırma", "Fiyatlandırma araştırması", "Launch ve Pro'da güncel web kaynaklarıyla"],
   plan: ["Yönetici özeti, iş modeli, değer önerisi", "Hedef pazar ve müşteri profili", "Gelir modeli ve gider yapısı, başabaş", "Pazarlama ve satış stratejisi", "İlk 90 gün ve büyüme hedefleri", "Risk analizi · düzenle · Markdown/PDF olarak indir"],
   marka: ["İsim ve slogan önerileri", "Marka karakteri ve ses tonu", "Marka hikâyesi", "Renk paleti ve tipografi", "Logo konseptleri", "Marka rehberi ve tescil kontrol listesi"],
   web: ["Site haritası ve landing page metinleri", "Ürün ve hizmet açıklamaları", "SEO başlıkları ve meta açıklamaları", "Blog fikirleri", "Sosyal medya profili metinleri", "Gerekli yasal sayfalar listesi"],

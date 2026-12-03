@@ -8,7 +8,7 @@ import { AiNotice, EmptyState, PageHead } from "@/components/panel/bits";
 import { DocumentView } from "@/components/panel/document-view";
 import { GenerateBar } from "@/components/panel/generate-bar";
 import { isGeneratorId, moduleBySlug } from "@/config/modules";
-import { creditCost, planAllows, plans } from "@/config/plans";
+import { creditCost, planAllows, plans, purchasablePlans } from "@/config/plans";
 import { relativeTime } from "@/lib/format";
 import { ArrowRight } from "@/components/ui/icons";
 
@@ -53,7 +53,7 @@ export default async function ModulePage({ params }: PageProps<"/panel/[modul]">
       ) : !allowed ? (
         <div className="rounded-[14px] bg-ink p-8 text-paper sm:p-10">
           <p className="eyebrow !text-paper/50">{plans[user.plan].name} paketinde yok</p>
-          <p className="display mt-3 text-[2rem]">{meta.name}, Kurucu paketiyle açılır.</p>
+          <p className="display mt-3 text-[2rem]">{meta.name}, {purchasablePlans.find((p) => planAllows(p.id, id))?.name ?? "üst"} paketiyle açılır.</p>
           <p className="mt-3 max-w-[46ch] text-paper/65">Marka, web, pazarlama ve satış stüdyoları işini kurup ilk müşterilerine ulaşman için tasarlandı.</p>
           <Link href="/panel/abonelik" className="btn btn-paper mt-7">
             Paketleri gör <ArrowRight className="arrow" size={16} />

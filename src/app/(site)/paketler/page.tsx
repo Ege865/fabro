@@ -3,32 +3,35 @@ import { PageIntro } from "@/components/site/page-intro";
 import { Pricing } from "@/components/site/pricing";
 import { Faq } from "@/components/site/faq";
 import { Check, Minus } from "@/components/ui/icons";
-import { creditCost, plans } from "@/config/plans";
+import { creditCost, planAllows, plans } from "@/config/plans";
+import type { ModuleId } from "@/config/modules";
 
 export const metadata: Metadata = {
   title: "Paketler",
-  description: "FABRO paketleri: Keşif, Kurucu ve Büyüme. Ücretsiz deneme hesabıyla başla.",
+  description: "FABRO paketleri: Starter, Launch ve Pro. Ücretsiz deneme hesabıyla başla.",
 };
 
 type Cell = boolean | string;
+const ids = ["kesif", "kurucu", "buyume"] as const;
+const has = (m: ModuleId): [Cell, Cell, Cell] => [planAllows(ids[0], m), planAllows(ids[1], m), planAllows(ids[2], m)];
+
 const rows: { group: string; items: { label: string; values: [Cell, Cell, Cell] }[] }[] = [
   {
     group: "İşini kur",
     items: [
-      { label: "İş fikri keşfi", values: [true, true, true] },
-      { label: "Pazar araştırması", values: [true, true, true] },
-      { label: "Güncel web kaynaklı araştırma", values: [false, true, true] },
-      { label: "Düzenlenebilir iş planı", values: [true, true, true] },
-      { label: "Marka stüdyosu", values: [false, true, true] },
-      { label: "Web stüdyosu", values: [false, true, true] },
+      { label: "İş fikri keşfi", values: has("kesif") },
+      { label: "Düzenlenebilir iş planı", values: has("plan") },
+      { label: "Marka stüdyosu", values: has("marka") },
+      { label: "Detaylı pazar araştırması (web kaynaklı)", values: has("pazar") },
+      { label: "Web stüdyosu", values: has("web") },
     ],
   },
   {
     group: "Müşteri bul ve büyü",
     items: [
-      { label: "Pazarlama stüdyosu", values: [false, true, true] },
-      { label: "Satış asistanı", values: [false, true, true] },
-      { label: "İş yönetimi (gelir-gider, hedefler)", values: [true, true, true] },
+      { label: "Pazarlama stüdyosu", values: has("pazarlama") },
+      { label: "Satış asistanı", values: has("satis") },
+      { label: "İş yönetimi ve gelişmiş analitik", values: has("yonetim") },
       { label: "AI iş ortağı", values: [true, true, true] },
     ],
   },
