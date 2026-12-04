@@ -104,6 +104,7 @@ const toTransaction = (r: Row): Transaction => ({
   amount: n(r.amount),
   category: s(r.category),
   note: s(r.note),
+  customer: s(r.customer),
   date: s(r.date),
   createdAt: s(r.created_at),
 });
@@ -526,13 +527,14 @@ export function listTransactions(businessId: string): Transaction[] {
 export function addTransaction(input: Omit<Transaction, "id" | "createdAt">): Transaction {
   const xid = id();
   run(
-    "INSERT INTO transactions (id, business_id, kind, amount, category, note, date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    "INSERT INTO transactions (id, business_id, kind, amount, category, note, customer, date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
     xid,
     input.businessId,
     input.kind,
     input.amount,
     input.category,
     input.note,
+    input.customer.trim(),
     input.date,
     now(),
   );
@@ -550,6 +552,8 @@ export interface FinanceSummary {
   margin: number | null;
   byMonth: { month: string; income: number; expense: number }[];
   topExpenses: { category: string; amount: number }[];
+  customers: number;
+  customersRecent: number;
 }
 export function financeSummary(businessId: string): FinanceSummary {
   const totals = get<Row>(
@@ -575,7 +579,15 @@ export function financeSummary(businessId: string): FinanceSummary {
      GROUP BY category ORDER BY a DESC LIMIT 5`,
     businessId,
   ).map((r) => ({ category: s(r.category), amount: n(r.a) }));
+  const cust = get<Row>(
+    `SELECT COUNT(DISTINCT lower(customer)) AS all_c,
+            COUNT(DISTINCT CASE WHEN date >= date('now', '-30 day') THEN lower(customer) END) AS recent
+     FROM transactions WHERE business_id = ? AND kind = 'income' AND customer <> ''`,
+    businessId,
+  )!;
   return {
+    customers: n(cust.all_c),
+    customersRecent: n(cust.recent),
     count: n(totals.c),
     income,
     expense,
@@ -649,4 +661,25 @@ export function recentActivity(userId: string, businessId: string, limit = 8) {
     businessId,
     limit,
   ).map((r) => ({ type: s(r.type), data: j<Record<string, unknown>>(r.data, {}), createdAt: s(r.created_at) }));
+}
+
+/** Income per calendar month for the last `months` months, zero-filled (real records only). */
+export function monthlySeries(businessId: string, months = 6): { month: string; income: number; expense: number }[] {
+  const rows = all<Row>(
+    `SELECT substr(date, 1, 7) AS m,
+            COALESCE(SUM(CASE WHEN kind = 'income' THEN amount END), 0) AS inc,
+            COALESCE(SUM(CASE WHEN kind = 'expense' THEN amount END), 0) AS exp
+     FROM transactions WHERE business_id = ? GROUP BY m`,
+    businessId,
+  );
+  const byKey = new Map(rows.map((r) => [s(r.m), { income: n(r.inc), expense: n(r.exp) }]));
+  const out: { month: string; income: number; expense: number }[] = [];
+  const d = new Date();
+  d.setDate(1);
+  for (let i = months - 1; i >= 0; i--) {
+    const x = new Date(d.getFullYear(), d.getMonth() - i, 1);
+    const key = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`;
+    out.push({ month: key, ...(byKey.get(key) ?? { income: 0, expense: 0 }) });
+  }
+  return out;
 }

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getWorkspace } from "@/server/auth";
 import {
+  addMemory,
   addTransaction,
   createGoal,
   createTask,
@@ -18,6 +19,7 @@ import {
   setUserPlan,
   updateBusiness,
   updateGoal,
+  updateUserName,
 } from "@/server/data";
 import { isPlanId } from "@/config/plans";
 
@@ -88,6 +90,7 @@ const TxInput = z.object({
   amount: z.coerce.number().positive().max(1e10),
   category: z.string().trim().min(1).max(60),
   note: z.string().trim().max(200).default(""),
+  customer: z.string().trim().max(120).default(""),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 
@@ -138,4 +141,22 @@ export async function devActivatePlan(form: FormData) {
   const plan = form.get("plan");
   if (isPlanId(plan)) setUserPlan(user.id, plan);
   redirect("/panel/abonelik");
+}
+
+/** Records the chosen logo concept in the business memory so every module uses it. */
+export async function chooseLogo(title: string) {
+  const { user, business } = await needBusiness();
+  const t = z.string().trim().min(1).max(200).safeParse(title);
+  if (!t.success) return;
+  addMemory({ businessId: business.id, category: "karar", fact: `Logo konsepti olarak "${t.data}" seçildi.`, source: "marka" });
+  logEvent(user.id, business.id, "logo_chosen", { title: t.data });
+  revalidatePath("/panel", "layout");
+}
+
+export async function updateProfileName(form: FormData) {
+  const { user } = await getWorkspace();
+  const name = z.string().trim().min(2).max(80).safeParse(form.get("name"));
+  if (!name.success) return;
+  updateUserName(user.id, name.data);
+  revalidatePath("/panel", "layout");
 }

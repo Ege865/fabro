@@ -48,6 +48,12 @@ export function TransactionForm() {
           ))}
         </select>
       </label>
+      {kind === "income" && (
+        <label className="block">
+          <span className="sr-only">Müşteri</span>
+          <input name="customer" maxLength={120} placeholder="Müşteri adı (isteğe bağlı, müşteri sayısı için)" className="field" />
+        </label>
+      )}
       <label className="block">
         <span className="sr-only">Not</span>
         <input name="note" maxLength={200} placeholder="Not (isteğe bağlı)" className="field" />
@@ -72,6 +78,7 @@ export function TransactionList({ items }: { items: Transaction[] }) {
             <span className="block truncate text-ink">{t.category}</span>
             <span className="block truncate text-[0.75rem] text-faint">
               {new Date(t.date + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric" })}
+              {t.customer ? ` · ${t.customer}` : ""}
               {t.note ? ` · ${t.note}` : ""}
             </span>
           </span>

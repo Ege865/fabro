@@ -142,3 +142,9 @@ export const ChevronLeft = ({ size, ...p }: P) => (
 export const ChevronRight = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="m8 5.5 4.5 4.5L8 14.5" /></svg>
 );
+export const PaperPlane = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M17.25 2.75 2.75 9l5.5 2.25L10.5 17l6.75-14.25ZM8.25 11.25l4.5-4.5" /></svg>
+);
+export const Receipt = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M4.5 2.75h11v14.5l-2-1.25-1.75 1.25L10 16l-1.75 1.25L6.5 16l-2 1.25ZM7.5 7h5M7.5 10h5M7.5 13h3" /></svg>
+);

@@ -112,6 +112,7 @@ export interface Transaction {
   amount: number;
   category: string;
   note: string;
+  customer: string;
   date: string;
   createdAt: string;
 }

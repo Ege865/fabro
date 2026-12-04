@@ -141,6 +141,7 @@ const migrations: string[] = [
   );
   CREATE INDEX events_user ON events(user_id, created_at);
   `,
+  `ALTER TABLE transactions ADD COLUMN customer TEXT NOT NULL DEFAULT '';`,
 ];
 
 function migrate(db: DatabaseSync) {
@@ -170,6 +171,8 @@ function open(): DatabaseSync {
 
 const globalForDb = globalThis as unknown as { __fabroDb?: DatabaseSync };
 export const db: DatabaseSync = globalForDb.__fabroDb ?? (globalForDb.__fabroDb = open());
+// Re-run on every module load so a hot-reloaded dev server picks up new migrations too.
+migrate(db);
 
 type Param = string | number | null;
 
