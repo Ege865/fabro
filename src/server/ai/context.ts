@@ -54,7 +54,7 @@ ${line("Özet", idea.oneLiner)}${line("Hedef müşteri", idea.targetCustomers)}$
   const market = getDocumentByType(business.id, "pazar")?.content as MarketResearch | undefined;
   if (market) {
     parts.push(`<hedef_kitle_ve_pazar>
-${line("Birincil hedef kitle", market.audience.primary)}${line("Segmentler", market.audience.segments.join("; "))}${line("Konumlandırma", market.positioning.statement)}${line("Fiyat aralığı", `${market.pricing.range} (${market.pricing.basis})`)}${line("Rakipler", market.competitors.map((c) => c.name).join(", "))}</hedef_kitle_ve_pazar>`);
+${line("Birincil hedef kitle", market.audience.primary)}${line("Segmentler", market.audience.segments.join("; "))}${line("Konumlandırma", market.positioning.statement)}${line("Fiyat aralığı", `${market.pricing.range} (${market.pricing.basis})`)}</hedef_kitle_ve_pazar>`);
   }
 
   const plan = getDocumentByType(business.id, "plan")?.content as BusinessPlan | undefined;

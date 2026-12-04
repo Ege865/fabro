@@ -1,6 +1,7 @@
 import "server-only";
 import type { AIProvider } from "./provider";
 import { anthropicProvider } from "./anthropic";
+import { groqProvider } from "./groq";
 
 /**
  * Provider registry. Set FABRO_AI_PROVIDER to pick one. To add a vendor,
@@ -9,6 +10,7 @@ import { anthropicProvider } from "./anthropic";
  */
 const providers: Record<string, AIProvider> = {
   anthropic: anthropicProvider,
+  groq: groqProvider,
 };
 
 export function ai(): AIProvider {

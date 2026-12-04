@@ -28,7 +28,8 @@ export const ideasInstructions = `Görev: Kullanıcının girişimci profiline g
 
 export const generatorInstructions: Record<string, string> = {
   pazar: `Görev: Kullanıcının seçtiği iş için pazar araştırması raporu hazırla.
-- Rakip adı verirken emin değilsen gerçek marka uydurma; "Tipik rakip: ..." biçimini kullan.
+- Rakip adı yalnızca araştırma notlarında/kaynaklarda geçiyorsa yaz. Kaynak yoksa ASLA marka ya da şirket adı uydurma (hayali isimler dahil); bunun yerine rakip türünü tarif et, örn. "Tipik rakip: İzmir'deki küçük sosyal medya ajansları".
+- Kaynak yoksa pazar büyüklüğü için kesin tutar uydurma; büyüklüğü mantığıyla birlikte geniş bir aralık veya nitel bir ifadeyle anlat ve "tahmin" işaretle.
 - Araştırma notları ve kaynaklar verildiyse onlara dayan; kaynakla desteklenen bilgiyi "dogrulanmis" işaretle. Kaynak yoksa "dogrulanmis" kullanma.
 - 2-3 persona, 3-6 rakip yaz. validationSteps: varsayımları bir hafta içinde ucuza test etmenin yolları.`,
   plan: `Görev: Kapsamlı ve uygulanabilir bir iş planı yaz.
