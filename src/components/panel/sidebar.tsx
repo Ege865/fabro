@@ -11,6 +11,7 @@ import {
   Close,
   FileText,
   HomeIcon,
+  Landmark,
   ListCheck,
   Logout,
   Menu,
@@ -39,6 +40,7 @@ export function LogoMark({ className = "" }: { className?: string }) {
 const nav = [
   { href: "/panel", label: "Ana Sayfa", icon: HomeIcon, match: (p: string) => p === "/panel" },
   { href: "/panel/isletmem", label: "İşletmem", icon: Briefcase, match: (p: string) => p.startsWith("/panel/isletmem") },
+  { href: "/panel/kurulus", label: "Kuruluş", icon: Landmark, match: (p: string) => p.startsWith("/panel/kurulus") },
   {
     href: "/panel/araclar",
     label: "AI Araçları",

@@ -142,6 +142,41 @@ const migrations: string[] = [
   CREATE INDEX events_user ON events(user_id, created_at);
   `,
   `ALTER TABLE transactions ADD COLUMN customer TEXT NOT NULL DEFAULT '';`,
+  `
+  CREATE TABLE leads (
+    id TEXT PRIMARY KEY,
+    business_id TEXT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    company TEXT NOT NULL DEFAULT '',
+    contact TEXT NOT NULL DEFAULT '',
+    source TEXT NOT NULL DEFAULT 'manuel',
+    stage TEXT NOT NULL DEFAULT 'kesif',
+    value REAL,
+    note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+  CREATE INDEX leads_business ON leads(business_id, stage);
+  CREATE TABLE checklist (
+    business_id TEXT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+    item TEXT NOT NULL,
+    done_at TEXT NOT NULL,
+    PRIMARY KEY (business_id, item)
+  );
+  CREATE TABLE sites (
+    business_id TEXT PRIMARY KEY REFERENCES businesses(id) ON DELETE CASCADE,
+    slug TEXT NOT NULL UNIQUE,
+    published INTEGER NOT NULL DEFAULT 0,
+    contact_email TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL
+  );
+  CREATE TABLE password_resets (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    expires_at TEXT NOT NULL,
+    used_at TEXT
+  );
+  `,
 ];
 
 function migrate(db: DatabaseSync) {

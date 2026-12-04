@@ -20,7 +20,7 @@ if (!ok) {
 }
 
 const app = path.join(root, "src", "app");
-for (const dir of ["(auth)", "panel", "api"]) {
+for (const dir of ["(auth)", "panel", "api", "s"]) {
   fs.rmSync(path.join(app, dir), { recursive: true, force: true });
   console.log(`- kaldırıldı: src/app/${dir}`);
 }

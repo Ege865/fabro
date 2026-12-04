@@ -11,6 +11,7 @@ import {
   listTasks,
 } from "../data";
 import { getProgress } from "../progress";
+import { checklistDone, listLeads } from "../ops";
 import type { Business, DiscoveryProfile, User } from "@/lib/types";
 import type { BrandKit, BusinessPlan, Idea, MarketResearch, SalesKit } from "./schemas";
 
@@ -104,6 +105,20 @@ ${line("Önerilen isim", brand.recommendedName)}${line("Slogan", brand.taglines[
       `<hedefler>\n${goals.map((g) => `- ${esc(g.title)}: ${g.current ?? 0}/${g.target ?? "?"} ${esc(g.unit)}${g.deadline ? ` (son: ${g.deadline})` : ""} [${g.status}]`).join("\n")}\n</hedefler>`,
     );
   }
+
+  const leads = listLeads(business.id);
+  if (leads.length) {
+    const by = (k: string) => leads.filter((l) => l.stage === k).length;
+    parts.push(
+      `<satis_hatti>\nKeşfet: ${by("kesif")}, İletişim: ${by("iletisim")}, Teklif: ${by("teklif")}, Kazanılan: ${by("kazanildi")}, Kaybedilen: ${by("kaybedildi")}\n${leads
+        .filter((l) => l.stage !== "kaybedildi")
+        .slice(0, 8)
+        .map((l) => `- ${esc(l.name)}${l.company ? ` (${esc(l.company)})` : ""}: ${l.stage}${l.value ? `, ₺${l.value}` : ""}`)
+        .join("\n")}\n</satis_hatti>`,
+    );
+  }
+  const setupDone = checklistDone(business.id);
+  parts.push(`<sirket_kurulusu>Tamamlanan resmî adımlar: ${setupDone.size ? [...setupDone].join(", ") : "henüz yok"}</sirket_kurulusu>`);
 
   const fin = financeSummary(business.id);
   parts.push(

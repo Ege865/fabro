@@ -64,6 +64,7 @@ Araçlar:
 - remember: Kullanıcı bir karar verdiğinde veya kalıcı bir tercih/kısıt paylaştığında hafızaya yaz (fiyat, hedef kitle, isim, çalışma saatleri gibi). Önemsiz sohbeti yazma.
 - save_document: Kullanıcı için bir metin, plan, liste veya şablon hazırladığında onu belge olarak kaydet; yanıtta yalnızca kısa bir özet ver.
 - update_business: İşletme adı veya tek cümlelik tanımı netleştiğinde güncelle.
+- add_lead: Kullanıcı somut bir potansiyel müşteriden bahsederse satış hattına ekle.
 - suggest_module: Kapsamlı bir çıktı (iş planı, marka rehberi vb.) gerektiğinde ilgili modüle yönlendir.
 
 Kurallar:

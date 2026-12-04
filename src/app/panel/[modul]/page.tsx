@@ -11,6 +11,10 @@ import { GenerateAction } from "@/components/panel/generate-action";
 import { BrandView, MarketingView, MarketView, PlanView, SalesView, WebView } from "@/components/panel/module-views";
 import { BrandCardVisual, ChartVisual, LaptopVisual, PawnVisual, PhotoVisual, SocialVisual } from "@/components/panel/visuals";
 import { ArrowRight } from "@/components/ui/icons";
+import { Pipeline } from "@/components/panel/pipeline";
+import { SiteSettings } from "@/components/panel/site-settings";
+import { getSite, listLeads, slugify } from "@/server/ops";
+import { PlanToTasks, CalendarToTasks } from "@/components/panel/import-tasks";
 import { isGeneratorId, moduleBySlug, type GeneratorId } from "@/config/modules";
 import { creditCost, planAllows, plans, purchasablePlans } from "@/config/plans";
 import type { BrandKit, BusinessPlan, MarketingPlan, MarketResearch, SalesKit, WebsiteKit } from "@/server/ai/schemas";
@@ -138,10 +142,39 @@ export default async function ModulePage({ params }: PageProps<"/panel/[modul]">
       : <SalesView d={c as SalesKit} docId={doc.id} />;
   }
 
+  // Operational tools that work with or without an AI document.
+  let ops: ReactNode = null;
+  if (business && id === "satis") {
+    ops = (
+      <Card className="p-5 sm:p-6">
+        <Pipeline leads={listLeads(business.id)} />
+      </Card>
+    );
+  }
+  if (business && id === "web") {
+    const site = getSite(business.id);
+    ops = (
+      <Card className="p-5 sm:p-6">
+        <SiteSettings slug={site?.slug ?? slugify(brandName)} published={site?.published ?? false} email={site?.contactEmail ?? ""} ready={!!doc} />
+      </Card>
+    );
+  }
+  let importer: ReactNode = null;
+  if (business && doc && id === "plan") {
+    const plan = doc.content as BusinessPlan;
+    importer = <PlanToTasks phases={plan.launchPhases} />;
+  }
+  if (business && doc && id === "pazarlama") {
+    const mk = doc.content as MarketingPlan;
+    importer = <CalendarToTasks items={mk.calendar} />;
+  }
+
   return (
     <div className="space-y-5">
       <AiNotice />
       <ModuleHero title={doc && h.titleDone ? h.titleDone : h.title} sub={h.sub} action={action} visual={h.visual(brandName)} />
+      {ops}
+      {importer}
       {body}
     </div>
   );

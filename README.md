@@ -72,9 +72,18 @@ src/
 - **Krediler.** Her AI işlemi önce kredi düşer; başarısız olursa iade edilir. Maliyetler `src/config/plans.ts` içinde.
 - **Sürümleme.** Yeniden üretilen veya elle düzenlenen her belgenin önceki sürümü `document_versions` tablosunda saklanır.
 
+## İşletmeyi gerçekten çalıştıran araçlar
+
+- **Satış hattı** (`/panel/satis`): müşteri adayları Keşfet → İletişim → Teklif → Satış aşamalarında ilerler. “Kazanıldı” denen satış, müşteri adıyla gelir kaydı olarak Finans'a eklenir.
+- **Yayınlanan web sayfası** (`/s/<adres>`): Web Stüdyosu metinleri ve marka renkleriyle tek sayfalık site. KVKK onaylı iletişim formu adayı satış hattına düşürür ve (SMTP varsa) e-posta bildirimi gönderir.
+- **Şirket kuruluşu** (`/panel/kurulus`): Türkiye'de resmî adımlar (şirket türü, vergi kaydı, Bağ-Kur, e-Arşiv, ETBİS, İYS, KVKK, marka tescili), resmî bağlantılarla ve görev olarak eklenebilir.
+- **Plandan işe**: iş planının 90 günlük yol haritası ve pazarlama takvimi tek tıkla tarihli görevlere dönüşür.
+- **Hesap**: şifremi unuttum / şifre değiştir, verilerimi indir (JSON), hesabımı sil.
+
 ## Henüz yapılmadı
 
 - **Ödeme.** Paketler ve krediler veri modelinde var; geliştirme modunda `/panel/abonelik` üzerinden ödeme alınmadan etkinleştirilebilir. Stripe Türkiye'deki şirketleri doğrudan desteklemediği için iyzico veya PayTR önerilir; ödeme onayı (webhook) `setUserPlan` çağırmalı.
 - **Canlı veritabanı.** SQLite yerel geliştirme içindir; sunucusuz ortamda kalıcı değildir. Postgres'e geçiş `server/db.ts` + `server/data.ts` ile sınırlıdır.
-- **Görsel üretimi** (logo konseptleri şimdilik tarif olarak), **web sitesi yayınlama**, **İngilizce arayüz**, şifre sıfırlama ve e-posta doğrulama.
+- **Görsel üretimi** (logo konseptleri şimdilik tarif olarak), **kendi alan adıyla site yayını**, **İngilizce arayüz**, e-posta doğrulama.
+- **E-posta gönderimi** SMTP bilgisi girilene kadar yalnızca sunucu kaydına yazılır.
 - **Yasal metinler** taslaktır; yayından önce hukuk danışmanıyla tamamlanmalı.

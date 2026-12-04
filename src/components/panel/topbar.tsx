@@ -14,6 +14,8 @@ export interface SearchItem {
 const pages: SearchItem[] = [
   { label: "Ana Sayfa", href: "/panel", group: "Sayfalar" },
   { label: "İşletmem", href: "/panel/isletmem", group: "Sayfalar" },
+  { label: "Şirket Kuruluşu", href: "/panel/kurulus", group: "Sayfalar" },
+  { label: "Satış Hattı", href: "/panel/satis", group: "Sayfalar" },
   { label: "AI Araçları", href: "/panel/araclar", group: "Sayfalar" },
   { label: "AI Asistanı", href: "/panel/ortak", group: "Sayfalar" },
   { label: "İş Fikri Keşfi", href: "/panel/kesif", group: "AI Araçları" },

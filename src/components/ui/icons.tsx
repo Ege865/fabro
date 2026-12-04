@@ -148,3 +148,6 @@ export const PaperPlane = ({ size, ...p }: P) => (
 export const Receipt = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M4.5 2.75h11v14.5l-2-1.25-1.75 1.25L10 16l-1.75 1.25L6.5 16l-2 1.25ZM7.5 7h5M7.5 10h5M7.5 13h3" /></svg>
 );
+export const Landmark = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M3 7.5 10 3.5l7 4M4.5 8.5v6M8 8.5v6M12 8.5v6M15.5 8.5v6M3 16.5h14" /></svg>
+);

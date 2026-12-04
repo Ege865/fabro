@@ -5,6 +5,8 @@ import { z } from "zod";
 import { endSession, hashPassword, startSession, verifyPassword } from "@/server/auth";
 import { createUser, getUserAuthByEmail, logEvent } from "@/server/data";
 import { isPlanId } from "@/config/plans";
+import { consumeReset, createReset, setPassword } from "@/server/ops";
+import { appUrl, sendMail } from "@/server/mail";
 
 export interface AuthState {
   error?: string;
@@ -82,4 +84,35 @@ export async function login(_prev: AuthState, form: FormData): Promise<AuthState
 export async function logout() {
   await endSession();
   redirect("/");
+}
+
+/* ───────────── Password reset ───────────── */
+
+export async function requestReset(_prev: { sent?: boolean; error?: string }, form: FormData): Promise<{ sent?: boolean; error?: string }> {
+  const email = Email.safeParse(form.get("email"));
+  if (!email.success) return { error: "Geçerli bir e-posta adresi gir." };
+  const found = getUserAuthByEmail(email.data);
+  // Same answer whether or not the account exists, so addresses can't be probed.
+  if (found) {
+    const { randomBytes, createHash } = await import("node:crypto");
+    const token = randomBytes(32).toString("base64url");
+    createReset(createHash("sha256").update(token).digest("hex"), found.user.id);
+    await sendMail(
+      found.user.email,
+      "FABRO şifre sıfırlama",
+      `Merhaba ${found.user.name},\n\nŞifreni yenilemek için bu bağlantıyı 1 saat içinde aç:\n${appUrl()}/sifre-yenile?token=${token}\n\nBu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.`,
+    );
+  }
+  return { sent: true };
+}
+
+export async function resetPassword(_prev: { error?: string }, form: FormData): Promise<{ error?: string }> {
+  const token = String(form.get("token") ?? "");
+  const pw = String(form.get("password") ?? "");
+  if (pw.length < 8) return { error: "Şifre en az 8 karakter olmalı." };
+  const { createHash } = await import("node:crypto");
+  const userId = consumeReset(createHash("sha256").update(token).digest("hex"));
+  if (!userId) return { error: "Bağlantı geçersiz ya da süresi dolmuş. Yeni bir bağlantı iste." };
+  setPassword(userId, await hashPassword(pw));
+  redirect("/giris?sifre=degisti");
 }

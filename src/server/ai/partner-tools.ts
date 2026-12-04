@@ -14,6 +14,7 @@ import {
   updateBusiness,
 } from "../data";
 import type { ChatTool } from "./provider";
+import { addLead } from "../ops";
 
 const moduleIds = modules.map((m) => m.id) as [ModuleId, ...ModuleId[]];
 
@@ -135,6 +136,22 @@ export function partnerTools(user: User, business: Business): ChatTool[] {
         updateBusiness(business.id, user.id, { name: i.name ?? undefined, summary: i.summary ?? undefined });
         log("ai_business_updated", i);
         return { result: { ok: true }, action: { type: "business", label: i.name ? `İşletme adı: ${i.name}` : "İşletme tanımı güncellendi" } };
+      },
+    }),
+    tool({
+      name: "add_lead",
+      description: "Kullanıcının bahsettiği potansiyel bir müşteriyi satış hattına (Keşfet aşaması) ekler.",
+      schema: z.object({
+        name: z.string().describe("Kişi adı"),
+        company: z.string().describe("Firma, yoksa boş"),
+        contact: z.string().describe("E-posta/telefon, bilinmiyorsa boş"),
+        value: z.number().nullable().describe("Tahmini satış tutarı ₺, bilinmiyorsa null"),
+        note: z.string().describe("Kısa not"),
+      }),
+      run: async (i) => {
+        const lead = addLead({ businessId: business.id, name: i.name, company: i.company, contact: i.contact, value: i.value, note: i.note, source: "ortak" });
+        log("ai_lead_added", { leadId: lead.id });
+        return { result: { ok: true, lead_id: lead.id }, action: { type: "task", label: `Müşteri adayı: ${lead.name}`, href: "/panel/satis" } };
       },
     }),
     tool({

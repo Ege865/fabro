@@ -19,6 +19,9 @@ export function LoginForm({ next }: { next?: string }) {
       )}
       <Field label="E-posta" name="email" type="email" autoComplete="email" required defaultValue={state.values?.email} error={state.fieldErrors?.email} />
       <Field label="Şifre" name="password" type="password" autoComplete="current-password" required error={state.fieldErrors?.password} />
+      <p className="-mt-2 text-right text-[0.8rem]">
+        <Link href="/sifremi-unuttum" className="text-mute hover:text-ink">Şifremi unuttum</Link>
+      </p>
       <button type="submit" disabled={pending} className="btn btn-ink h-12 w-full">
         {pending ? <Spinner /> : null}
         {pending ? "Giriş yapılıyor" : "Giriş yap"}

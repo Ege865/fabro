@@ -606,6 +606,9 @@ export function listMemories(businessId: string, limit = 40): Memory[] {
   );
 }
 export function addMemory(input: Omit<Memory, "id" | "createdAt">): Memory {
+  // The same fact twice adds nothing to the context; return the existing record.
+  const dup = get<Row>("SELECT * FROM memories WHERE business_id = ? AND lower(trim(fact)) = lower(trim(?))", input.businessId, input.fact.slice(0, 600));
+  if (dup) return toMemory(dup);
   const mid = id();
   run(
     "INSERT INTO memories (id, business_id, category, fact, source, created_at) VALUES (?, ?, ?, ?, ?, ?)",

@@ -19,6 +19,9 @@ import { aiFailure, fail, json, outOfCredits, unauthorized } from "@/server/http
 
 export const maxDuration = 300;
 
+/* One generation per user and module at a time (double clicks, two tabs). */
+const inFlight = new Set<string>();
+
 const Body = z.object({ brief: z.string().max(2000).default("") });
 
 export async function POST(req: Request, ctx: RouteContext<"/api/generate/[module]">) {
@@ -41,7 +44,10 @@ export async function POST(req: Request, ctx: RouteContext<"/api/generate/[modul
   const gen = getGenerator(module);
   const wantsResearch = !!gen.research && aiStatus().research;
   const cost = gen.credits + (wantsResearch ? creditCost.pazarResearch : 0);
+  const lock = `${user.id}:${module}`;
+  if (inFlight.has(lock)) return fail(409, "Bu belge zaten hazırlanıyor. Bitmesini bekle.", "busy");
   if (!spendCredits(user.id, cost, module, business.id)) return outOfCredits();
+  inFlight.add(lock);
 
   try {
     const system = `${corePrompt(user.locale)}\n\n${generatorInstructions[module]}`;
@@ -102,5 +108,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/generate/[modul
   } catch (err) {
     refundCredits(user.id, cost, `${module}_failed`);
     return aiFailure(err);
+  } finally {
+    inFlight.delete(lock);
   }
 }
